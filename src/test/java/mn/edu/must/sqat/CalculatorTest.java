@@ -89,4 +89,17 @@ class CalculatorTest {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
         assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн ба бутархай хувь")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(1, 4), 1e-9);
+        assertEquals(50.0, calc.percentOf(-1, -2), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: b == 0 үед 0 (салаа)")
+    void percentOfZeroDenominatorReturnsZero() {
+        assertEquals(0.0, calc.percentOf(5, 0), 1e-9);
+    }
 }
