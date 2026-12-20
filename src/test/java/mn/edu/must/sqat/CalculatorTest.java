@@ -74,4 +74,19 @@ class CalculatorTest {
             () -> calc.divide(5, 0));
         assertEquals("0-д хуваах боломжгүй", ex.getMessage());
     }
+
+    @Test
+    @DisplayName("multiply: int-ийн зааг — MAX_VALUE * 1 хэвээр, MAX_VALUE * 2 overflow")
+    void multiplyOverflowThrows() {
+        assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1));
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг хуваагч ба MIN_VALUE / -1 overflow")
+    void divideNegativeDivisorAndOverflow() {
+        assertEquals(-3, calc.divide(7, -2));
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+    }
 }
